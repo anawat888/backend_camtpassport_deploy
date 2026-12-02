@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: camtpassport
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/selabdb
+    username: postgres
+    password: password
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    
