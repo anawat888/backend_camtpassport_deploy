@@ -11,6 +11,8 @@ import se331.camtpassport.entity.Level;
 import se331.camtpassport.entity.Benefit;
 import se331.camtpassport.entity.ServiceItem;
 import se331.camtpassport.repository.ServiceItemRepository;
+import se331.camtpassport.repository.QuestionRepository;
+import se331.camtpassport.entity.Question;
 
 
 
@@ -21,6 +23,7 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
     final LevelRepository levelRepository;
     final BenefitRepository benefitRepository;
     final ServiceItemRepository serviceItemRepository;
+    final QuestionRepository questionRepository;
 
     @Override
     @Transactional
@@ -229,6 +232,235 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
             .build());
         tempServiceItem.setLevel(level4);
         level4.getServiceItems().add(tempServiceItem);
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        Question tempQuestion;
+        //Question ของเวล 1
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 1")
+            .correctAnswer("Answer 1")
+            .build());
+        tempQuestion.setLevel(level1);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level1.getQuestions().add(tempQuestion);
+    
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 2")
+            .correctAnswer("Answer 2")
+            .build());
+        tempQuestion.setLevel(level1);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level1.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 3")
+            .correctAnswer("Answer 3")
+            .build());
+        tempQuestion.setLevel(level1);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level1.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 4")
+            .correctAnswer("Answer 4")
+            .build());
+        tempQuestion.setLevel(level1);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level1.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 5")
+            .correctAnswer("Answer 1")
+            .build());
+        tempQuestion.setLevel(level1);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level1.getQuestions().add(tempQuestion);
+
+
+        //Question ของเวล 2
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 1")
+            .correctAnswer("Answer 2")
+            .build());
+        tempQuestion.setLevel(level2);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level2.getQuestions().add(tempQuestion);
+    
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 2")
+            .correctAnswer("Answer 4")
+            .build());
+        tempQuestion.setLevel(level2);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level2.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 3")
+            .correctAnswer("Answer 3")
+            .build());
+        tempQuestion.setLevel(level2);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level2.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 4")
+            .correctAnswer("Answer 2")
+            .build());
+        tempQuestion.setLevel(level2);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level2.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 5")
+            .correctAnswer("Answer 1")
+            .build());
+        tempQuestion.setLevel(level2);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level2.getQuestions().add(tempQuestion);
+
+
+        //Question ของเวล 3
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 1")
+            .correctAnswer("Answer 3")
+            .build());
+        tempQuestion.setLevel(level3);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level3.getQuestions().add(tempQuestion);
+    
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 2")
+            .correctAnswer("Answer 4")
+            .build());
+        tempQuestion.setLevel(level3);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level3.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 3")
+            .correctAnswer("Answer 3")
+            .build());
+        tempQuestion.setLevel(level3);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level3.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 4")
+            .correctAnswer("Answer 2")
+            .build());
+        tempQuestion.setLevel(level3);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level3.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 5")
+            .correctAnswer("Answer 1")
+            .build());
+        tempQuestion.setLevel(level3);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level3.getQuestions().add(tempQuestion);
+
+
+        //Question ของเวล 4
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 1")
+            .correctAnswer("Answer 4")
+            .build());
+        tempQuestion.setLevel(level4);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level4.getQuestions().add(tempQuestion);
+    
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 2")
+            .correctAnswer("Answer 4")
+            .build());
+        tempQuestion.setLevel(level4);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level4.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 3")
+            .correctAnswer("Answer 3")
+            .build());
+        tempQuestion.setLevel(level4);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level4.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 4")
+            .correctAnswer("Answer 2")
+            .build());
+        tempQuestion.setLevel(level4);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level4.getQuestions().add(tempQuestion);
+        
+        tempQuestion = questionRepository.save(Question.builder()
+            .question("Question 5")
+            .correctAnswer("Answer 1")
+            .build());
+        tempQuestion.setLevel(level4);
+        tempQuestion.getChoices().add("Answer 1");
+        tempQuestion.getChoices().add("Answer 2");
+        tempQuestion.getChoices().add("Answer 3");
+        tempQuestion.getChoices().add("Answer 4");
+        level4.getQuestions().add(tempQuestion);
     }
 }
-
