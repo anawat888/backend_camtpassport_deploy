@@ -8,4 +8,5 @@ public interface LevelService {
     List<Level> getLevels();
 
     Level getLevel(Long id);
+    Level save(Level level);
 }

@@ -21,5 +21,11 @@ public class LevelServiceImpl implements LevelService{
     public Level getLevel(Long id){
         return levelDao.findById(id).orElse(null);
     }
+
+    @Override 
+    public Level save(Level level){
+        
+        return levelDao.save(level);
+    }
 }
 
