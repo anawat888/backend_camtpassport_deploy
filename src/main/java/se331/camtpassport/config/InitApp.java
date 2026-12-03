@@ -1,0 +1,234 @@
+package se331.camtpassport.config;
+import lombok.RequiredArgsConstructor;
+import se331.camtpassport.repository.BenefitRepository;
+import se331.camtpassport.repository.LevelRepository;
+
+import org.springframework.stereotype.Component;
+import org.springframework.context.ApplicationListener;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import jakarta.transaction.Transactional;
+import se331.camtpassport.entity.Level;
+import se331.camtpassport.entity.Benefit;
+import se331.camtpassport.entity.ServiceItem;
+import se331.camtpassport.repository.ServiceItemRepository;
+
+
+
+
+@Component
+@RequiredArgsConstructor
+public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
+    final LevelRepository levelRepository;
+    final BenefitRepository benefitRepository;
+    final ServiceItemRepository serviceItemRepository;
+
+    @Override
+    @Transactional
+    public void onApplicationEvent(ApplicationReadyEvent event) {
+
+        Level level1, level2, level3, level4;
+        level1 = levelRepository.save(Level.builder()
+            .name("Introduction to Programming")
+            .description("learn java (เดี๋ยวมาใส่ด้วย)")
+            .passScore(60)
+            .build());
+        level2 = levelRepository.save(Level.builder()
+            .name("Object-Oriented Programming")
+            .description("basic oop(เดี๋ยวมาใส่ด้วย)")
+            .passScore(70)
+            .build());
+        level3 = levelRepository.save(Level.builder()
+            .name("Advanced Programming")
+            .description("advanced concepts(เดี๋ยวมาใส่ด้วย)")
+            .passScore(80)
+            .build());
+        level4 = levelRepository.save(Level.builder()
+            .name("Component-Based Programming")
+            .description("component-based concepts(เดี๋ยวมาใส่ด้วย)")
+            .passScore(90)
+            .build());
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        Benefit tempBenefit;
+        //Benefit ของเวล 1
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 1")
+            .description("description of benefit 1")
+            .build());
+        tempBenefit.setLevel(level1);
+        level1.getBenefits().add(tempBenefit);
+    
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 2")
+            .description("description of benefit 2")
+            .build());
+        tempBenefit.setLevel(level1);
+        level1.getBenefits().add(tempBenefit);
+        
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 3")
+            .description("description of benefit 3")
+            .build());
+        tempBenefit.setLevel(level1);
+        level1.getBenefits().add(tempBenefit);
+        
+        //Benefit ของเวล 2
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 1")
+            .description("description of benefit 1")
+            .build());
+        tempBenefit.setLevel(level2);
+        level2.getBenefits().add(tempBenefit);
+    
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 2")
+            .description("description of benefit 2")
+            .build());
+        tempBenefit.setLevel(level2);
+        level2.getBenefits().add(tempBenefit);
+        
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 3")
+            .description("description of benefit 3")
+            .build());
+        tempBenefit.setLevel(level2);
+        level2.getBenefits().add(tempBenefit);
+
+        //Benefit ของเวล 3
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 1")
+            .description("description of benefit 1")
+            .build());
+        tempBenefit.setLevel(level3);
+        level3.getBenefits().add(tempBenefit);
+    
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 2")
+            .description("description of benefit 2")
+            .build());
+        tempBenefit.setLevel(level3);
+        level3.getBenefits().add(tempBenefit);
+        
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 3")
+            .description("description of benefit 3")
+            .build());
+        tempBenefit.setLevel(level3);
+        level3.getBenefits().add(tempBenefit);
+
+        //Benefit ของเวล 4
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 1")
+            .description("description of benefit 1")
+            .build());
+        tempBenefit.setLevel(level4);
+        level4.getBenefits().add(tempBenefit);
+    
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 2")
+            .description("description of benefit 2")
+            .build());
+        tempBenefit.setLevel(level4);
+        level4.getBenefits().add(tempBenefit);
+        
+        tempBenefit = benefitRepository.save(Benefit.builder()
+            .title("Benefit 3")
+            .description("description of benefit 3")
+            .build());
+        tempBenefit.setLevel(level4);
+        level4.getBenefits().add(tempBenefit);
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ServiceItem tempServiceItem;
+        //Service Item ของเวล 1
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 1")
+            .description("description of service item 1")
+            .build());
+        tempServiceItem.setLevel(level1);
+        level1.getServiceItems().add(tempServiceItem);
+    
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 2")
+            .description("description of service item 2")
+            .build());
+        tempServiceItem.setLevel(level1);
+        level1.getServiceItems().add(tempServiceItem);
+        
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 3")
+            .description("description of service item 3")
+            .build());
+        tempServiceItem.setLevel(level1);
+        level1.getServiceItems().add(tempServiceItem);
+        
+        //Service Item ของเวล 2
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 1")
+            .description("description of service item 1")
+            .build());
+        tempServiceItem.setLevel(level2);
+        level2.getServiceItems().add(tempServiceItem);
+    
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 2")
+            .description("description of service item 2")
+            .build());
+        tempServiceItem.setLevel(level2);
+        level2.getServiceItems().add(tempServiceItem);
+        
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 3")
+            .description("description of service item 3")
+            .build());
+        tempServiceItem.setLevel(level2);
+        level2.getServiceItems().add(tempServiceItem);
+        
+
+        //Service Item ของเวล 3
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 1")
+            .description("description of service item 1")
+            .build());
+        tempServiceItem.setLevel(level3);
+        level3.getServiceItems().add(tempServiceItem);
+    
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 2")
+            .description("description of service item 2")
+            .build());
+        tempServiceItem.setLevel(level3);
+        level3.getServiceItems().add(tempServiceItem);
+        
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 3")
+            .description("description of service item 3")
+            .build());
+        tempServiceItem.setLevel(level3);
+        level3.getServiceItems().add(tempServiceItem);
+
+        //Service Item ของเวล 4
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 1")
+            .description("description of service item 1")
+            .build());
+        tempServiceItem.setLevel(level4);
+        level4.getServiceItems().add(tempServiceItem);
+    
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 2")
+            .description("description of service item 2")
+            .build());
+        tempServiceItem.setLevel(level4);
+        level4.getServiceItems().add(tempServiceItem);
+        
+        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
+            .name("Service Item 3")
+            .description("description of service item 3")
+            .build());
+        tempServiceItem.setLevel(level4);
+        level4.getServiceItems().add(tempServiceItem);
+    }
+}
+
