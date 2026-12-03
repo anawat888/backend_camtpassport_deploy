@@ -24,4 +24,8 @@ public class LevelDaoImpl implements LevelDao{
     public Optional<Level> findById(Long id){
         return levelRepository.findById(id);
     }
+    @Override 
+    public Level save(Level level){
+        return levelRepository.save(level);
+    }
 }
