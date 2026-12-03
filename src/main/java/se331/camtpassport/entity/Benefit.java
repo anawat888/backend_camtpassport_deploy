@@ -16,7 +16,6 @@ public class Benefit {
     @EqualsAndHashCode.Exclude
 
     Long id;
-    String name;
+    String title;
     String description;
-    Integer passScore;
 }

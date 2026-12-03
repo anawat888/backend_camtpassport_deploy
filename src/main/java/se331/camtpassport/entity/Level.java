@@ -16,6 +16,7 @@ public class Level {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @EqualsAndHashCode.Exclude
     Long id;
-    String title;
+    String name;
     String description;
+    Integer passScore;
 }
