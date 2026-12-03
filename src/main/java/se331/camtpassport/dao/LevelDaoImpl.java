@@ -5,6 +5,7 @@ import se331.camtpassport.entity.Level;
 import se331.camtpassport.repository.LevelRepository;
 
 import org.springframework.stereotype.Repository;
+import java.util.Optional;
 
 import java.util.List;
 
@@ -17,5 +18,10 @@ public class LevelDaoImpl implements LevelDao{
     @Override 
     public List<Level> getLevels(){
         return levelRepository.findAll();
+    }
+
+    @Override 
+    public Optional<Level> findById(Long id){
+        return levelRepository.findById(id);
     }
 }

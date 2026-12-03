@@ -16,5 +16,10 @@ public class LevelServiceImpl implements LevelService{
     public List<Level> getLevels(){
         return levelDao.getLevels();
     }
+
+    @Override 
+    public Level getLevel(Long id){
+        return levelDao.findById(id).orElse(null);
+    }
 }
 
