@@ -1,9 +1,11 @@
 package se331.camtpassport.entity;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.*;
+import jakarta.persistence.ManyToOne;
 
 @Data
 @Builder
@@ -18,4 +20,7 @@ public class Benefit {
     Long id;
     String title;
     String description;
+    
+    @ManyToOne
+    Level level;
 }
