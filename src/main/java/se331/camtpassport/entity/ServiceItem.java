@@ -4,6 +4,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.*;
+import jakarta.persistence.ManyToOne;
 
 @Data
 @Builder
@@ -17,4 +18,7 @@ public class ServiceItem {
     Long id;
     String name;
     String description;
+
+    @ManyToOne
+    Level level;
 }
