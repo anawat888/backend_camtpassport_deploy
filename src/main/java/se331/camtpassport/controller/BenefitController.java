@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 @RestController
 @RequiredArgsConstructor
@@ -28,5 +28,11 @@ public class BenefitController {
     ResponseEntity<?> updateBenefit(@RequestBody Benefit benefit, @PathVariable("id") Long id){
         Benefit output = benefitService.update(id, benefit);
         return ResponseEntity.ok(LevelMapper.INSTANCE.getLevelBenefitDTO(output));
+    }
+
+    @DeleteMapping("/admin/benefits/{id}")
+    ResponseEntity<?> deleteBenefit(@PathVariable("id") Long id){
+        benefitService.delete(id);
+        return ResponseEntity.ok("Benefit deleted successfully");
     }
 }
