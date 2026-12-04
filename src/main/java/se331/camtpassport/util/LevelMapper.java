@@ -9,6 +9,8 @@ import se331.camtpassport.entity.Benefit;
 import se331.camtpassport.entity.LevelBenefitDTO;
 
 import se331.camtpassport.entity.LevelDTO;
+import se331.camtpassport.entity.ServiceItem;
+import se331.camtpassport.entity.LevelServiceItemDTO;
 
 @Mapper 
 public interface LevelMapper {
@@ -17,5 +19,6 @@ public interface LevelMapper {
     LevelDTO getLevelDTO(Level level);
     List<LevelDTO> getLevelDTO(List<Level> levels);
     LevelBenefitDTO getLevelBenefitDTO(Benefit benefit);
+    LevelServiceItemDTO getLevelServiceItemDTO(ServiceItem serviceItem);
 
 }
