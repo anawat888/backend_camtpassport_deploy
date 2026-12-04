@@ -1,10 +1,5 @@
 package se331.camtpassport.entity;
-import jakarta.persistence.ElementCollection;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,10 +17,13 @@ public class Question {
     String question;
     String correctAnswer;
     
-    @ManyToOne 
+    @ManyToOne
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     Level level;
 
-    @ElementCollection 
+    @ElementCollection
+    @OrderColumn
     @Builder.Default
     List<String> choices = new ArrayList<>();
 }

@@ -29,27 +29,33 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
     @Transactional
     public void onApplicationEvent(ApplicationReadyEvent event) {
 
+        if (levelRepository.count() > 0) return;
+
         Level level1, level2, level3, level4;
         level1 = levelRepository.save(Level.builder()
-            .name("Introduction to Programming")
-            .description("learn java (เดี๋ยวมาใส่ด้วย)")
-            .passScore(60)
-            .build());
+                .levelNumber(1)
+                .name("Introduction to Programming")
+                .description("learn java (เดี๋ยวมาใส่ด้วย)")
+                .passScore(60)
+                .build());
         level2 = levelRepository.save(Level.builder()
-            .name("Object-Oriented Programming")
-            .description("basic oop(เดี๋ยวมาใส่ด้วย)")
-            .passScore(70)
-            .build());
+                .levelNumber(2)
+                .name("Object-Oriented Programming")
+                .description("basic oop(เดี๋ยวมาใส่ด้วย)")
+                .passScore(70)
+                .build());
         level3 = levelRepository.save(Level.builder()
-            .name("Advanced Programming")
-            .description("advanced concepts(เดี๋ยวมาใส่ด้วย)")
-            .passScore(80)
-            .build());
+                .levelNumber(3)
+                .name("Advanced Programming")
+                .description("advanced concepts(เดี๋ยวมาใส่ด้วย)")
+                .passScore(80)
+                .build());
         level4 = levelRepository.save(Level.builder()
-            .name("Component-Based Programming")
-            .description("component-based concepts(เดี๋ยวมาใส่ด้วย)")
-            .passScore(90)
-            .build());
+                .levelNumber(4)
+                .name("Component-Based Programming")
+                .description("component-based concepts(เดี๋ยวมาใส่ด้วย)")
+                .passScore(90)
+                .build());
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         Benefit tempBenefit;

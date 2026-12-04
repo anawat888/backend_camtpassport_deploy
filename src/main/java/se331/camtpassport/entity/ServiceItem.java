@@ -20,5 +20,7 @@ public class ServiceItem {
     String description;
 
     @ManyToOne
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     Level level;
 }
