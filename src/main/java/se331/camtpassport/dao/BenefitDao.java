@@ -9,5 +9,6 @@ public interface BenefitDao {
     
     Benefit save(Benefit benefit);
     Optional<Benefit> findById(Long id);
+    void delete(Benefit benefit);
 
 }

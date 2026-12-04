@@ -23,5 +23,11 @@ public class BenefitDaoImpl implements BenefitDao{
     @Override 
     public Optional<Benefit> findById(Long id){
         return benefitRepository.findById(id);
+    
+    }
+
+    @Override
+    public void delete(Benefit benefit){
+        benefitRepository.delete(benefit);
     }
 }
