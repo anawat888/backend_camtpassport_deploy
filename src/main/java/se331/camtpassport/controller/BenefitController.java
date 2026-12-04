@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import se331.camtpassport.entity.Benefit;
 import se331.camtpassport.service.BenefitService;
 import se331.camtpassport.util.LevelMapper;
+import org.springframework.web.bind.annotation.PutMapping;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,6 +21,12 @@ public class BenefitController {
     @PostMapping("/admin/levels/{id}/benefits")
     ResponseEntity<?> addBenefit(@RequestBody Benefit benefit, @PathVariable("id") Long id){
         Benefit output = benefitService.save(id, benefit);
+        return ResponseEntity.ok(LevelMapper.INSTANCE.getLevelBenefitDTO(output));
+    }
+
+    @PutMapping("/admin/benefits/{id}")
+    ResponseEntity<?> updateBenefit(@RequestBody Benefit benefit, @PathVariable("id") Long id){
+        Benefit output = benefitService.update(id, benefit);
         return ResponseEntity.ok(LevelMapper.INSTANCE.getLevelBenefitDTO(output));
     }
 }
