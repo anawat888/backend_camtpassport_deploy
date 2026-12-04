@@ -41,4 +41,13 @@ public class BenefitServiceImpl implements BenefitService {
 
         return benefitDao.save(output);
     }
+
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        Benefit output = benefitDao.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Benefit not found"));
+
+        benefitDao.delete(output);
+    }
 }
