@@ -22,5 +22,7 @@ public class Benefit {
     String description;
     
     @ManyToOne
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     Level level;
 }
