@@ -5,4 +5,5 @@ import se331.camtpassport.entity.Benefit;
 public interface BenefitService {
 
     Benefit save(Long levelId, Benefit benefit);
+    Benefit update(Long id, Benefit benefit);
 } 

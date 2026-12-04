@@ -29,4 +29,16 @@ public class BenefitServiceImpl implements BenefitService {
         level.getBenefits().add(benefit);
         return benefitDao.save(benefit);
     }
+
+    @Override
+    @Transactional
+    public Benefit update(Long id, Benefit benefit) {
+        Benefit output = benefitDao.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Benefit not found"));
+
+        output.setTitle(benefit.getTitle());
+        output.setDescription(benefit.getDescription());
+
+        return benefitDao.save(output);
+    }
 }
