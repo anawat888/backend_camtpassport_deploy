@@ -5,6 +5,7 @@ import se331.camtpassport.entity.Benefit;
 import se331.camtpassport.repository.BenefitRepository;
 
 import org.springframework.stereotype.Repository;
+import java.util.Optional;
 
 
 
@@ -17,5 +18,10 @@ public class BenefitDaoImpl implements BenefitDao{
     @Override 
     public Benefit save(Benefit benefit){
          return benefitRepository.save(benefit);
+    }
+
+    @Override 
+    public Optional<Benefit> findById(Long id){
+        return benefitRepository.findById(id);
     }
 }
