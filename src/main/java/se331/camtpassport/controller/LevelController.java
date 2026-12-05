@@ -11,9 +11,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
 import se331.camtpassport.entity.*;
+import se331.camtpassport.dto.LevelUpdateRequestDTO;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import jakarta.validation.Valid;
 
 
 @RestController
@@ -37,15 +39,8 @@ public class LevelController {
     }
 
     @PutMapping("/admin/levels/{id}")
-    ResponseEntity<?> updateLevel(@RequestBody Level level, @PathVariable ("id") Long id){
-        Level output = levelService.getLevel(id);
-        if (output != null){
-            output.setName(level.getName());
-            output.setDescription(level.getDescription());
-            output.setPassScore(level.getPassScore());
-            return ResponseEntity.ok(LevelMapper.INSTANCE.getLevelDTO(levelService.save(output)));
-        }else{
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "The given id is not found");
-        }
+    ResponseEntity<?> updateLevel(@PathVariable("id") Long id,
+                                  @Valid @RequestBody LevelUpdateRequestDTO req){
+        return ResponseEntity.ok(LevelMapper.INSTANCE.getLevelDTO(levelService.update(id, req)));
     }
 }
