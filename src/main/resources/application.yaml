@@ -1,7 +1,9 @@
 spring:
   application:
     name: camtpassport
-  
+  profiles:
+    active: local
+
   datasource:
     url: jdbc:postgresql://localhost:5432/selabdb
     username: postgres
@@ -10,4 +12,9 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create
-    
+
+application:
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET_KEY}
+      expiration: 86400000
