@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PutMapping;
 
 
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,7 @@ import se331.camtpassport.user.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpHeaders;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequiredArgsConstructor
@@ -46,6 +48,11 @@ public class AdminUserController {
     @GetMapping("/admin/users/{id}")
     ResponseEntity<?> getUser(@PathVariable("id") Long id){
         User output = userService.getUser(id);
+        return ResponseEntity.ok(UserMapper.INSTANCE.getUserDto(output));
+    }
+    @PutMapping ("/admin/users/{id}")
+    ResponseEntity<?> updateUser(@PathVariable("id") Long id, @RequestBody User user){
+        User output = userService.updateUser(id, user);
         return ResponseEntity.ok(UserMapper.INSTANCE.getUserDto(output));
     }
 
