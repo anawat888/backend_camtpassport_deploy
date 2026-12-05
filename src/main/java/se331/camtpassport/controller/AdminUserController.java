@@ -1,0 +1,46 @@
+package se331.camtpassport.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+
+import lombok.RequiredArgsConstructor;
+
+import se331.camtpassport.service.UserService;
+
+import se331.camtpassport.util.UserMapper;
+import se331.camtpassport.user.User;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpHeaders;
+
+@RestController
+@RequiredArgsConstructor
+public class AdminUserController {
+    final UserService userService;
+
+    @GetMapping("/admin/users")
+    ResponseEntity<?> getUsers(
+        @RequestParam(value = "_limit", required = false) Integer perPage,
+        @RequestParam(value = "_page", required = false) Integer page,
+        @RequestParam(value = "name", required = false) String search,
+        @RequestParam(value = "province", required = false) String province,
+        @RequestParam(value = "level", required = false) Long levelId
+    ){
+        perPage = perPage == null ? 5 : perPage; //หน้าละ5คน
+        page = page == null ? 1 : page; //หน้าแรก
+        search = search == null ? "" : search; 
+        province = province == null ? "" : province; 
+        
+        Page<User> pageOutput = userService.getUsers(search, province, levelId, PageRequest.of(page - 1, perPage));
+
+        HttpHeaders responseHeader = new HttpHeaders();
+        responseHeader.set("x-total-count", String.valueOf(pageOutput.getTotalElements()));
+
+        return ResponseEntity.ok().headers(responseHeader).body(UserMapper.INSTANCE.getUserDto(pageOutput.getContent()));
+    }
+
+}
