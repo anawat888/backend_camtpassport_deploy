@@ -2,6 +2,9 @@ package se331.camtpassport.user;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import se331.camtpassport.entity.Level;
 import java.util.*;
 
@@ -11,7 +14,7 @@ import java.util.*;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class User {
+public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @EqualsAndHashCode.Exclude
@@ -37,6 +40,12 @@ public class User {
     @ManyToOne
     Level level;
 
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return roles.stream().map(role -> new SimpleGrantedAuthority(role.name())).toList();
+    }
+
+    @Override
     public boolean isEnabled() {
         return Boolean.TRUE.equals(active);
     }
