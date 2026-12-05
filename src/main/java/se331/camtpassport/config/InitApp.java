@@ -17,6 +17,7 @@ import se331.camtpassport.user.User;
 import se331.camtpassport.user.UserRepository;
 import se331.camtpassport.repository.ExamAttemptRepository;
 import se331.camtpassport.entity.ExamAttempt;
+import se331.camtpassport.entity.ElearningContent;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -32,6 +33,7 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
     final QuestionRepository questionRepository;
     final UserRepository userRepository;
     final ExamAttemptRepository examAttemptRepository;
+    final ElearningContentRepository elearningContentRepository;
 
     static final List<String> PROVINCES = List.of("Chiang Mai", "Bangkok", "Phuket", "Khon Kaen", "Songkhla", "Nakhon Ratchasima");
     static final List<String> FIRST_NAMES = List.of("Somchai", "Suda", "Anan", "Malee", "Kittisak", "Pranee", "Nattapong", "Waraporn", "Thanakorn", "Siriporn");
@@ -480,6 +482,38 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
         tempQuestion.getChoices().add("Answer 3");
         tempQuestion.getChoices().add("Answer 4");
         level4.getQuestions().add(tempQuestion);
+
+        //eLearning ของเวล 1
+        elearningContentRepository.save(ElearningContent.builder()
+                .title("Introduction to Programming")
+                .description("Learn the fundamentals of programming with Java: variables, data types, operators and control flow.")
+                .videoUrl("https://www.youtube.com/embed/23HFxAPyJ9U")
+                .level(level1)
+                .build());
+
+        //eLearning ของเวล 2
+        elearningContentRepository.save(ElearningContent.builder()
+                .title("Object-Oriented Programming")
+                .description("Learn classes, objects, inheritance, polymorphism, abstraction and encapsulation.")
+                .videoUrl("https://www.youtube.com/embed/DYbi93vuSaU")
+                .level(level2)
+                .build());
+
+        //eLearning ของเวล 3
+        elearningContentRepository.save(ElearningContent.builder()
+                .title("Advanced Programming")
+                .description("Work with collections, generics, exception handling, lambda expressions and streams.")
+                .videoUrl("https://www.youtube.com/embed/oZc26IvwAVw")
+                .level(level3)
+                .build());
+
+        //eLearning ของเวล 4
+        elearningContentRepository.save(ElearningContent.builder()
+                .title("Component-Based Programming")
+                .description("Build full-stack applications with Spring Boot REST APIs and Vue components")
+                .videoUrl("https://www.youtube.com/embed/K7XQm9M0wbw")
+                .level(level4)
+                .build());
 
         addUsers(List.of(level1, level2, level3, level4));
     }
