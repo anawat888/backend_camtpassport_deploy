@@ -18,6 +18,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PatchMapping;
+
 
 @RestController
 @RequiredArgsConstructor
@@ -55,5 +57,11 @@ public class AdminUserController {
         User output = userService.updateUser(id, user);
         return ResponseEntity.ok(UserMapper.INSTANCE.getUserDto(output));
     }
+    @PatchMapping ("/admin/users/{id}/status")
+    ResponseEntity<?> updateStatus(@PathVariable("id") Long id, @RequestParam("active") Boolean active){
+        User output = userService.updateStatus(id, active);
+        return ResponseEntity.ok(UserMapper.INSTANCE.getUserDto(output));
+    }
+
 
 }
