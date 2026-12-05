@@ -13,6 +13,10 @@ import se331.camtpassport.entity.ServiceItem;
 import se331.camtpassport.repository.ServiceItemRepository;
 import se331.camtpassport.repository.QuestionRepository;
 import se331.camtpassport.entity.Question;
+import se331.camtpassport.user.Role;
+import se331.camtpassport.user.User;
+import se331.camtpassport.user.UserRepository;
+import java.util.List;
 
 
 
@@ -24,6 +28,11 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
     final BenefitRepository benefitRepository;
     final ServiceItemRepository serviceItemRepository;
     final QuestionRepository questionRepository;
+    final UserRepository userRepository;
+
+    static final List<String> PROVINCES = List.of("Chiang Mai", "Bangkok", "Phuket", "Khon Kaen", "Songkhla", "Nakhon Ratchasima");
+    static final List<String> FIRST_NAMES = List.of("Somchai", "Suda", "Anan", "Malee", "Kittisak", "Pranee", "Nattapong", "Waraporn", "Thanakorn", "Siriporn");
+    static final List<String> SURNAMES = List.of("Jaidee", "Srisuk", "Thongdee", "Wongsa", "Kaewmanee", "Boonmee", "Chaiyaporn", "Rattanakul", "Saelim", "Phromma");
 
     @Override
     @Transactional
@@ -468,5 +477,55 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
         tempQuestion.getChoices().add("Answer 3");
         tempQuestion.getChoices().add("Answer 4");
         level4.getQuestions().add(tempQuestion);
+
+        addUsers(List.of(level1, level2, level3, level4));
+    }
+
+    private void addUsers(List<Level> levels) {
+        userRepository.save(User.builder()
+                .username("admin")
+                .password("admin1234")
+                .name("Admin")
+                .surname("System")
+                .email("admin@example.com")
+                .province("Chiang Mai")
+                .image(avatar("admin"))
+                .active(true)
+                .roles(List.of(Role.ROLE_ADMIN))
+                .build());
+
+        String password = "user1234";
+        addUser("user1", "Somchai", "Jaidee", "Chiang Mai", 0, true, password, levels);
+        addUser("user2", "Suda", "Srisuk", "Bangkok", 2, true, password, levels);
+        for (int i = 3; i <= 32; i++) {
+            addUser("user" + i,
+                    FIRST_NAMES.get(i % FIRST_NAMES.size()),
+                    SURNAMES.get((i + i / FIRST_NAMES.size()) % SURNAMES.size()),
+                    PROVINCES.get(i % PROVINCES.size()),
+                    i % levels.size(),
+                    i % 7 != 0,
+                    password,
+                    levels);
+        }
+    }
+
+    private void addUser(String username, String name, String surname, String province,
+                         int levelIndex, boolean active, String password, List<Level> levels) {
+        userRepository.save(User.builder()
+                .username(username)
+                .password(password)
+                .name(name)
+                .surname(surname)
+                .email(username + "@example.com")
+                .province(province)
+                .image(avatar(username))
+                .active(active)
+                .roles(List.of(Role.ROLE_USER))
+                .level(levels.get(levelIndex))
+                .build());
+    }
+
+    private String avatar(String username) {
+        return "https://i.pravatar.cc/300?u=" + username;
     }
 }
