@@ -11,6 +11,8 @@ import se331.camtpassport.dto.UserUpdateRequest;
 import se331.camtpassport.entity.Level;
 import se331.camtpassport.user.User;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 @RequiredArgsConstructor
@@ -49,5 +51,10 @@ public class UserServiceImpl implements UserService {
         return levelDao.getLevels().stream()
                 .filter(level -> level.getId() <= currentLevelId)
                 .toList();
+    }
+
+    @Override 
+    public Page<User> getUsers(String search, String province, Long levelId, Pageable pageable) {
+        return userDao.getUsers(search, province, levelId, pageable);
     }
 }
