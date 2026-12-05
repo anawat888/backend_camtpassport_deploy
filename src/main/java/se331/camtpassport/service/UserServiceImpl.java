@@ -79,4 +79,15 @@ public class UserServiceImpl implements UserService {
 
         return userDao.save(output);
     }
+
+    @Override
+    @Transactional
+    public User updateStatus(Long id, Boolean active){
+        User output = userDao.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+
+        output.setActive(active);
+
+        return userDao.save(output);
+    }
 }

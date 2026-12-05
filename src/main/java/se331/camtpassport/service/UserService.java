@@ -13,4 +13,5 @@ public interface UserService {
     List<Level> getBadges(Long id);
     Page<User> getUsers(String search, String province, Long levelId, Pageable pageable);
     User updateUser(Long id, User user);
+    User updateStatus(Long id, Boolean active);
 }
