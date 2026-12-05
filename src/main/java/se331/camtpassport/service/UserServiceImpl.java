@@ -57,4 +57,26 @@ public class UserServiceImpl implements UserService {
     public Page<User> getUsers(String search, String province, Long levelId, Pageable pageable) {
         return userDao.getUsers(search, province, levelId, pageable);
     }
+
+    @Override
+    @Transactional
+    public User updateUser(Long id, User user){
+        User output = userDao.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+
+        output.setName(user.getName());
+        output.setSurname(user.getSurname());
+        output.setEmail(user.getEmail());
+        output.setProvince(user.getProvince());
+
+        if (user.getLevel() == null || user.getLevel().getId()==null){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Level is required");
+        }
+
+
+        Level level = levelDao.findById( user.getLevel().getId() ).orElseThrow( () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Level not found") );
+        output.setLevel( level );
+
+        return userDao.save(output);
+    }
 }
