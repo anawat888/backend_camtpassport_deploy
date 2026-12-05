@@ -1,7 +1,6 @@
 package se331.camtpassport.config;
 import lombok.RequiredArgsConstructor;
-import se331.camtpassport.repository.BenefitRepository;
-import se331.camtpassport.repository.LevelRepository;
+import se331.camtpassport.repository.*;
 
 import org.springframework.stereotype.Component;
 import org.springframework.context.ApplicationListener;
@@ -16,6 +15,9 @@ import se331.camtpassport.entity.Question;
 import se331.camtpassport.user.Role;
 import se331.camtpassport.user.User;
 import se331.camtpassport.user.UserRepository;
+import se331.camtpassport.repository.ExamAttemptRepository;
+import se331.camtpassport.entity.ExamAttempt;
+import java.time.LocalDateTime;
 import java.util.List;
 
 
@@ -29,6 +31,7 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
     final ServiceItemRepository serviceItemRepository;
     final QuestionRepository questionRepository;
     final UserRepository userRepository;
+    final ExamAttemptRepository examAttemptRepository;
 
     static final List<String> PROVINCES = List.of("Chiang Mai", "Bangkok", "Phuket", "Khon Kaen", "Songkhla", "Nakhon Ratchasima");
     static final List<String> FIRST_NAMES = List.of("Somchai", "Suda", "Anan", "Malee", "Kittisak", "Pranee", "Nattapong", "Waraporn", "Thanakorn", "Siriporn");
@@ -511,7 +514,7 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
 
     private void addUser(String username, String name, String surname, String province,
                          int levelIndex, boolean active, String password, List<Level> levels) {
-        userRepository.save(User.builder()
+        User user = userRepository.save(User.builder()
                 .username(username)
                 .password(password)
                 .name(name)
@@ -523,6 +526,19 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
                 .roles(List.of(Role.ROLE_USER))
                 .level(levels.get(levelIndex))
                 .build());
+
+        for (int i = 0; i < levelIndex; i++) {
+            LocalDateTime passedAt = LocalDateTime.now().minusDays((levelIndex - i) * 3L);
+            if ((username.length() + i) % 2 == 0) {
+                addAttempt(user, levels.get(i), 40, false, passedAt.minusDays(1));
+            }
+            addAttempt(user, levels.get(i), 100, true, passedAt);
+        }
+    }
+
+    private void addAttempt(User user, Level level, int score, boolean passed, LocalDateTime at) {
+        examAttemptRepository.save(ExamAttempt.builder()
+                .user(user).level(level).score(score).passed(passed).attemptedAt(at).build());
     }
 
     private String avatar(String username) {
