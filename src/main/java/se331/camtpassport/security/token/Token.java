@@ -15,6 +15,7 @@ public class Token {
     @EqualsAndHashCode.Exclude
     Long id;
     @Column(unique = true, length = 1024)
+    @ToString.Exclude
     String token;
     boolean revoked;
     @ManyToOne(fetch = FetchType.LAZY)
