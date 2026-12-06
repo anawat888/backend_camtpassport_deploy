@@ -25,6 +25,8 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class AuthenticationService {
+    static final String INVALID_LOGIN = "Invalid username or password";
+
     final UserRepository userRepository;
     final TokenRepository tokenRepository;
     final LevelDao levelDao;
@@ -73,10 +75,19 @@ public class AuthenticationService {
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
         } catch (DisabledException e) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "This account has been deactivated");
+            if (isPasswordCorrect(request)) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "This account has been deactivated");
+            }
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, INVALID_LOGIN);
         } catch (AuthenticationException e) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid username or password");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, INVALID_LOGIN);
         }
+    }
+
+    private boolean isPasswordCorrect(AuthenticationRequest request) {
+        return userRepository.findByUsername(request.getUsername())
+                .map(user -> passwordEncoder.matches(request.getPassword(), user.getPassword()))
+                .orElse(false);
     }
 
     private AuthenticationResponse createSession(User user) {
