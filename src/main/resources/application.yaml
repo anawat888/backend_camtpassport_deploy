@@ -12,6 +12,9 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create
+  mvc:
+    problemdetails:
+      enabled: true
 
 application:
   security:
