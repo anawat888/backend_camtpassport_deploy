@@ -17,8 +17,8 @@ public class UploadController {
     final CloudStorageHelper cloudStorageHelper;
 
     @PostMapping("/api/v1/upload-image")
-    public ResponseEntity<String> uploadImage(@RequestParam("file") MultipartFile file) throws IOException {
-        if (file.isEmpty() || !CloudStorageHelper.isSupportedImage(file.getContentType())) {
+    public ResponseEntity<String> uploadImage(@RequestParam(value = "file", required = false) MultipartFile file) throws IOException {
+        if (file == null || file.isEmpty() || !CloudStorageHelper.isSupportedImage(file.getContentType())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only PNG, JPEG, GIF or WEBP images are allowed");
         }
         return ResponseEntity.ok(cloudStorageHelper.uploadImage(file));
