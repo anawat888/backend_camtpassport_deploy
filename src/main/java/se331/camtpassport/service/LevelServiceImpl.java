@@ -9,12 +9,15 @@ import lombok.RequiredArgsConstructor;
 import se331.camtpassport.dao.LevelDao;
 import se331.camtpassport.dto.LevelUpdateRequestDTO;
 import se331.camtpassport.entity.Level;
+import se331.camtpassport.user.User;
+import se331.camtpassport.user.UserRepository;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class LevelServiceImpl implements LevelService{
     final LevelDao levelDao;
+    final UserRepository userRepository;
 
     @Override
     public List<Level> getLevels(){
@@ -46,5 +49,16 @@ public class LevelServiceImpl implements LevelService{
         level.setDescription(req.getDescription());
         level.setPassScore(req.getPassScore());
         return save(level);
+    }
+
+    // level ปัจจุบันของ user ที่ login (โหลด user ใหม่จาก DB เพื่อให้ level ตรงหลังสอบผ่าน)
+    @Override
+    public Level getCurrentLevel(User principal){
+        User user = userRepository.findById(principal.getId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not found"));
+        if (user.getLevel() == null) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "This account has no level");
+        }
+        return user.getLevel();
     }
 }

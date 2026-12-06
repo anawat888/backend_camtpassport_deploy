@@ -12,4 +12,5 @@ public interface ExamService {
     List<ExamQuestionDTO> getExam(User principal);
     ExamResultDTO submit(User principal, ExamSubmitDTO submit);
     List<ExamAttemptDTO> getHistory(User principal);
+    List<ExamAttemptDTO> getHistoryByUserId(Long userId);
 }
