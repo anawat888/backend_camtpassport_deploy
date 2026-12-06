@@ -10,7 +10,6 @@ import se331.camtpassport.dao.UserDao;
 import se331.camtpassport.dto.UserUpdateRequest;
 import se331.camtpassport.entity.Level;
 import se331.camtpassport.user.User;
-import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -39,18 +38,6 @@ public class UserServiceImpl implements UserService {
         user.setProvince(request.getProvince());
         user.setImage(request.getImage());
         return userDao.save(user);
-    }
-
-    @Override
-    public List<Level> getBadges(Long id) {
-        Level userLevel = getUser(id).getLevel();
-        if (userLevel == null) {
-            return List.of();
-        }
-        Long currentLevelId = userLevel.getId();
-        return levelDao.getLevels().stream()
-                .filter(level -> level.getId() <= currentLevelId)
-                .toList();
     }
 
     @Override 

@@ -3,9 +3,7 @@ package se331.camtpassport.util;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
-import se331.camtpassport.dto.LevelSummaryDTO;
 import se331.camtpassport.dto.UserDTO;
-import se331.camtpassport.entity.Level;
 import se331.camtpassport.user.User;
 import java.util.List;
 
@@ -18,6 +16,5 @@ public interface UserMapper {
     @Mapping(target = "status", expression = "java(user.isEnabled() ? \"Active\" : \"Inactive\")")
     UserDTO getUserDto(User user);
 
-    List<LevelSummaryDTO> getBadgeDto(List<Level> levels);
     List<UserDTO> getUserDto(List<User> users);
 }
