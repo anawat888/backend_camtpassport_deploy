@@ -71,7 +71,8 @@ public class ExamServiceImpl implements ExamService {
 
         boolean upgraded = false;
         if (passed) {
-            Optional<Level> next = levelRepository.findFirstByIdGreaterThanOrderByIdAsc(level.getId());
+            Optional<Level> next = levelRepository
+                    .findFirstByLevelNumberGreaterThanOrderByLevelNumberAsc(level.getLevelNumber());
             if (next.isPresent()) {
                 user.setLevel(next.get());
                 userRepository.save(user);
