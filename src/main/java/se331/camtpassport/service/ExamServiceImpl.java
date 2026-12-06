@@ -89,14 +89,30 @@ public class ExamServiceImpl implements ExamService {
     @Transactional(readOnly = true)
     public List<ExamAttemptDTO> getHistory(User principal) {
         return examAttemptRepository.findByUser_IdOrderByAttemptedAtDesc(principal.getId()).stream()
-                .map(a -> ExamAttemptDTO.builder()
-                        .id(a.getId())
-                        .level(LevelRefDTO.builder().id(a.getLevel().getId()).name(a.getLevel().getName()).build())
-                        .score(a.getScore())
-                        .passed(a.getPassed())
-                        .attemptedAt(a.getAttemptedAt())
-                        .build())
+                .map(this::toAttemptDTO)
                 .toList();
+    }
+
+    // ฝั่ง admin: ดูประวัติสอบของ user คนใดก็ได้ ถ้าไม่มี user ตอบ 404
+    @Override
+    @Transactional(readOnly = true)
+    public List<ExamAttemptDTO> getHistoryByUserId(Long userId) {
+        if (!userRepository.existsById(userId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "The given id is not found");
+        }
+        return examAttemptRepository.findByUser_IdOrderByAttemptedAtDesc(userId).stream()
+                .map(this::toAttemptDTO)
+                .toList();
+    }
+
+    private ExamAttemptDTO toAttemptDTO(ExamAttempt a) {
+        return ExamAttemptDTO.builder()
+                .id(a.getId())
+                .level(LevelRefDTO.builder().id(a.getLevel().getId()).name(a.getLevel().getName()).build())
+                .score(a.getScore())
+                .passed(a.getPassed())
+                .attemptedAt(a.getAttemptedAt())
+                .build();
     }
 
     private User loadUser(User principal) {
