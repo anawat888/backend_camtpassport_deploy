@@ -1,6 +1,4 @@
-package se331.camtpassport.entity;
-import java.util.ArrayList;
-import java.util.List;
+package se331.camtpassport.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -11,10 +9,10 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+public class LevelBenefitDTO {
 
-public class LevelServiceItemDTO {
     Long id;
-    String name;
+    String title;
     String description;
-
+    
 }

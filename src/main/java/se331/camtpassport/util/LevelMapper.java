@@ -6,11 +6,11 @@ import se331.camtpassport.entity.Level;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 import se331.camtpassport.entity.Benefit;
-import se331.camtpassport.entity.LevelBenefitDTO;
+import se331.camtpassport.dto.LevelBenefitDTO;
 
-import se331.camtpassport.entity.LevelDTO;
+import se331.camtpassport.dto.LevelDTO;
 import se331.camtpassport.entity.ServiceItem;
-import se331.camtpassport.entity.LevelServiceItemDTO;
+import se331.camtpassport.dto.LevelServiceItemDTO;
 
 @Mapper 
 public interface LevelMapper {

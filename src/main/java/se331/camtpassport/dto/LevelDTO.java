@@ -1,4 +1,4 @@
-package se331.camtpassport.entity;
+package se331.camtpassport.dto;
 import java.util.ArrayList;
 import java.util.List;
 
