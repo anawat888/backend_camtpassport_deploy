@@ -6,5 +6,5 @@ import se331.camtpassport.entity.Level;
 import java.util.Optional;
 
 public interface LevelRepository extends JpaRepository<Level, Long>{
-    Optional<Level> findFirstByIdGreaterThanOrderByIdAsc(Long id); // Next level
+    Optional<Level> findFirstByLevelNumberGreaterThanOrderByLevelNumberAsc(Integer levelNumber); // Next level
 }
