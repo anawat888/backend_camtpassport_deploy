@@ -9,9 +9,8 @@ import se331.camtpassport.entity.Benefit;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-import jakarta.transaction.Transactional;
-
 
 @Service
 @RequiredArgsConstructor
@@ -22,9 +21,11 @@ public class BenefitServiceImpl implements BenefitService {
     @Override
     @Transactional
     public Benefit save(Long levelId, Benefit benefit) {
+        checkTitle(benefit);
         Level level = levelDao.findById(levelId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Level not found"));
 
+        benefit.setId(null); // กัน client ส่ง id มาแล้วกลายเป็นการแก้ของเดิม
         benefit.setLevel(level); // เซตเวลให้ benefit
         level.getBenefits().add(benefit);
         return benefitDao.save(benefit);
@@ -33,6 +34,7 @@ public class BenefitServiceImpl implements BenefitService {
     @Override
     @Transactional
     public Benefit update(Long id, Benefit benefit) {
+        checkTitle(benefit);
         Benefit output = benefitDao.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Benefit not found"));
 
@@ -49,5 +51,11 @@ public class BenefitServiceImpl implements BenefitService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Benefit not found"));
 
         benefitDao.delete(output);
+    }
+
+    private void checkTitle(Benefit benefit) {
+        if (benefit.getTitle() == null || benefit.getTitle().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Benefit title is required");
+        }
     }
 }
