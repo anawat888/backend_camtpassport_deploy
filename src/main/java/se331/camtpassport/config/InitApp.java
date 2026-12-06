@@ -9,8 +9,6 @@ import jakarta.transaction.Transactional;
 import se331.camtpassport.entity.Level;
 import se331.camtpassport.entity.Benefit;
 import se331.camtpassport.entity.ServiceItem;
-import se331.camtpassport.repository.ServiceItemRepository;
-import se331.camtpassport.repository.QuestionRepository;
 import se331.camtpassport.entity.Question;
 import se331.camtpassport.user.Role;
 import se331.camtpassport.user.User;
@@ -19,6 +17,7 @@ import se331.camtpassport.repository.ExamAttemptRepository;
 import se331.camtpassport.entity.ExamAttempt;
 import se331.camtpassport.entity.ElearningContent;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -45,443 +44,117 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
 
         if (levelRepository.count() > 0) return;
 
-        Level level1, level2, level3, level4;
-        level1 = levelRepository.save(Level.builder()
-                .levelNumber(1)
-                .name("Introduction to Programming")
-                .description("learn java (เดี๋ยวมาใส่ด้วย)")
-                .passScore(60)
-                .build());
-        level2 = levelRepository.save(Level.builder()
-                .levelNumber(2)
-                .name("Object-Oriented Programming")
-                .description("basic oop(เดี๋ยวมาใส่ด้วย)")
-                .passScore(70)
-                .build());
-        level3 = levelRepository.save(Level.builder()
-                .levelNumber(3)
-                .name("Advanced Programming")
-                .description("advanced concepts(เดี๋ยวมาใส่ด้วย)")
-                .passScore(80)
-                .build());
-        level4 = levelRepository.save(Level.builder()
-                .levelNumber(4)
-                .name("Component-Based Programming")
-                .description("component-based concepts(เดี๋ยวมาใส่ด้วย)")
-                .passScore(90)
-                .build());
+        Level level1 = addLevel(1, "Introduction to Programming",
+                "Learn the fundamentals of programming with Java: variables, data types, operators and control flow.", 60);
+        Level level2 = addLevel(2, "Object-Oriented Programming",
+                "Learn classes, objects, inheritance, polymorphism, abstraction and encapsulation.", 70);
+        Level level3 = addLevel(3, "Advanced Programming",
+                "Work with collections, generics, exception handling, lambda expressions and streams.", 80);
+        Level level4 = addLevel(4, "Component-Based Programming",
+                "Build full-stack applications with Spring Boot REST APIs and Vue components.", 90);
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        Benefit tempBenefit;
         //Benefit ของเวล 1
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 1")
-            .description("description of benefit 1")
-            .build());
-        tempBenefit.setLevel(level1);
-        level1.getBenefits().add(tempBenefit);
-    
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 2")
-            .description("description of benefit 2")
-            .build());
-        tempBenefit.setLevel(level1);
-        level1.getBenefits().add(tempBenefit);
-        
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 3")
-            .description("description of benefit 3")
-            .build());
-        tempBenefit.setLevel(level1);
-        level1.getBenefits().add(tempBenefit);
-        
+        addBenefit(level1, "eLearning Library", "Access the introductory video lessons.");
+        addBenefit(level1, "Practice Exam", "Take the upgrade exam as many times as you need.");
+        addBenefit(level1, "Community Forum", "Ask questions and learn together with other students.");
+
         //Benefit ของเวล 2
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 1")
-            .description("description of benefit 1")
-            .build());
-        tempBenefit.setLevel(level2);
-        level2.getBenefits().add(tempBenefit);
-    
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 2")
-            .description("description of benefit 2")
-            .build());
-        tempBenefit.setLevel(level2);
-        level2.getBenefits().add(tempBenefit);
-        
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 3")
-            .description("description of benefit 3")
-            .build());
-        tempBenefit.setLevel(level2);
-        level2.getBenefits().add(tempBenefit);
+        addBenefit(level2, "OOP Video Lessons", "Unlock the object-oriented programming lessons.");
+        addBenefit(level2, "Lab Exercises", "Get hands-on exercises on classes and inheritance.");
+        addBenefit(level2, "Peer Code Review", "Have your code reviewed by other students.");
 
         //Benefit ของเวล 3
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 1")
-            .description("description of benefit 1")
-            .build());
-        tempBenefit.setLevel(level3);
-        level3.getBenefits().add(tempBenefit);
-    
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 2")
-            .description("description of benefit 2")
-            .build());
-        tempBenefit.setLevel(level3);
-        level3.getBenefits().add(tempBenefit);
-        
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 3")
-            .description("description of benefit 3")
-            .build());
-        tempBenefit.setLevel(level3);
-        level3.getBenefits().add(tempBenefit);
+        addBenefit(level3, "Advanced Video Lessons", "Unlock lessons on collections, generics and streams.");
+        addBenefit(level3, "Mentor Session", "Book a monthly one-on-one session with a mentor.");
+        addBenefit(level3, "Project Templates", "Download starter templates for your mini projects.");
 
         //Benefit ของเวล 4
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 1")
-            .description("description of benefit 1")
-            .build());
-        tempBenefit.setLevel(level4);
-        level4.getBenefits().add(tempBenefit);
-    
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 2")
-            .description("description of benefit 2")
-            .build());
-        tempBenefit.setLevel(level4);
-        level4.getBenefits().add(tempBenefit);
-        
-        tempBenefit = benefitRepository.save(Benefit.builder()
-            .title("Benefit 3")
-            .description("description of benefit 3")
-            .build());
-        tempBenefit.setLevel(level4);
-        level4.getBenefits().add(tempBenefit);
+        addBenefit(level4, "Full-Stack Lessons", "Unlock the Spring Boot and Vue lessons.");
+        addBenefit(level4, "Capstone Project Support", "Get guidance for your final project.");
+        addBenefit(level4, "Career Showcase", "Get your projects featured in the CAMT showcase.");
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-        ServiceItem tempServiceItem;
         //Service Item ของเวล 1
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 1")
-            .description("description of service item 1")
-            .build());
-        tempServiceItem.setLevel(level1);
-        level1.getServiceItems().add(tempServiceItem);
-    
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 2")
-            .description("description of service item 2")
-            .build());
-        tempServiceItem.setLevel(level1);
-        level1.getServiceItems().add(tempServiceItem);
-        
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 3")
-            .description("description of service item 3")
-            .build());
-        tempServiceItem.setLevel(level1);
-        level1.getServiceItems().add(tempServiceItem);
-        
+        addService(level1, "Study Room Booking", "Reserve a study room for self-learning.");
+        addService(level1, "Help Desk", "Ask the teaching assistants basic questions.");
+        addService(level1, "Learning Progress Report", "View a summary of your learning progress.");
+
         //Service Item ของเวล 2
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 1")
-            .description("description of service item 1")
-            .build());
-        tempServiceItem.setLevel(level2);
-        level2.getServiceItems().add(tempServiceItem);
-    
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 2")
-            .description("description of service item 2")
-            .build());
-        tempServiceItem.setLevel(level2);
-        level2.getServiceItems().add(tempServiceItem);
-        
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 3")
-            .description("description of service item 3")
-            .build());
-        tempServiceItem.setLevel(level2);
-        level2.getServiceItems().add(tempServiceItem);
-        
+        addService(level2, "Lab Computer Booking", "Reserve a lab computer for coding practice.");
+        addService(level2, "Code Review Request", "Submit your code for review.");
+        addService(level2, "Workshop Registration", "Join the monthly OOP workshop.");
 
         //Service Item ของเวล 3
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 1")
-            .description("description of service item 1")
-            .build());
-        tempServiceItem.setLevel(level3);
-        level3.getServiceItems().add(tempServiceItem);
-    
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 2")
-            .description("description of service item 2")
-            .build());
-        tempServiceItem.setLevel(level3);
-        level3.getServiceItems().add(tempServiceItem);
-        
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 3")
-            .description("description of service item 3")
-            .build());
-        tempServiceItem.setLevel(level3);
-        level3.getServiceItems().add(tempServiceItem);
+        addService(level3, "Mentor Appointment", "Make an appointment with a mentor.");
+        addService(level3, "Project Server Space", "Get server space to run your project.");
+        addService(level3, "Hackathon Registration", "Register for the internal hackathon.");
 
         //Service Item ของเวล 4
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 1")
-            .description("description of service item 1")
-            .build());
-        tempServiceItem.setLevel(level4);
-        level4.getServiceItems().add(tempServiceItem);
-    
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 2")
-            .description("description of service item 2")
-            .build());
-        tempServiceItem.setLevel(level4);
-        level4.getServiceItems().add(tempServiceItem);
-        
-        tempServiceItem = serviceItemRepository.save(ServiceItem.builder()
-            .name("Service Item 3")
-            .description("description of service item 3")
-            .build());
-        tempServiceItem.setLevel(level4);
-        level4.getServiceItems().add(tempServiceItem);
+        addService(level4, "Cloud Deployment Credit", "Receive credit to deploy your application.");
+        addService(level4, "Industry Talk Registration", "Join talks given by industry speakers.");
+        addService(level4, "Portfolio Review", "Have your portfolio reviewed by instructors.");
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        // addQuestion(level, คำถาม, คำตอบที่ถูก, ...ตัวเลือกทั้งหมด)
+        // คำตอบที่ถูกต้องพิมพ์ให้ตรงกับตัวเลือกหนึ่งตัวทุกตัวอักษร เพราะตอนตรวจข้อสอบใช้ equals
 
-        Question tempQuestion;
         //Question ของเวล 1
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 1")
-            .correctAnswer("Answer 1")
-            .build());
-        tempQuestion.setLevel(level1);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level1.getQuestions().add(tempQuestion);
-    
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 2")
-            .correctAnswer("Answer 2")
-            .build());
-        tempQuestion.setLevel(level1);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level1.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 3")
-            .correctAnswer("Answer 3")
-            .build());
-        tempQuestion.setLevel(level1);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level1.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 4")
-            .correctAnswer("Answer 4")
-            .build());
-        tempQuestion.setLevel(level1);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level1.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 5")
-            .correctAnswer("Answer 1")
-            .build());
-        tempQuestion.setLevel(level1);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level1.getQuestions().add(tempQuestion);
-
+        addQuestion(level1, "Which keyword declares a constant in Java?", "final",
+                "const", "final", "static", "constant");
+        addQuestion(level1, "What does System.out.println(7 / 2); print?", "3",
+                "3.5", "4", "3", "3.0");
+        addQuestion(level1, "Which primitive type stores only true or false?", "boolean",
+                "bit", "char", "boolean", "string");
+        addQuestion(level1, "Which loop always runs its body at least once?", "do-while",
+                "for", "while", "for-each", "do-while");
+        addQuestion(level1, "What is the index of the first element in a Java array?", "0",
+                "1", "0", "-1", "It depends on the type");
 
         //Question ของเวล 2
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 1")
-            .correctAnswer("Answer 2")
-            .build());
-        tempQuestion.setLevel(level2);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level2.getQuestions().add(tempQuestion);
-    
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 2")
-            .correctAnswer("Answer 4")
-            .build());
-        tempQuestion.setLevel(level2);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level2.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 3")
-            .correctAnswer("Answer 3")
-            .build());
-        tempQuestion.setLevel(level2);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level2.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 4")
-            .correctAnswer("Answer 2")
-            .build());
-        tempQuestion.setLevel(level2);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level2.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 5")
-            .correctAnswer("Answer 1")
-            .build());
-        tempQuestion.setLevel(level2);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level2.getQuestions().add(tempQuestion);
-
+        addQuestion(level2, "Making fields private and exposing them through getters and setters is an example of?", "Encapsulation",
+                "Encapsulation", "Inheritance", "Polymorphism", "Overloading");
+        addQuestion(level2, "Which keyword makes a class inherit from another class?", "extends",
+                "implements", "inherits", "extends", "super");
+        addQuestion(level2, "What is method overriding?", "A subclass provides its own version of a superclass method",
+                "Two methods in one class share a name but have different parameters",
+                "A subclass provides its own version of a superclass method",
+                "A method calls itself",
+                "A method is hidden from other classes");
+        addQuestion(level2, "Which of these cannot be instantiated directly with new?", "An abstract class",
+                "A final class", "A class with a constructor", "An abstract class", "A static nested class");
+        addQuestion(level2, "How many interfaces can a Java class implement?", "Any number of interfaces",
+                "Only one", "At most two", "Any number of interfaces", "None");
 
         //Question ของเวล 3
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 1")
-            .correctAnswer("Answer 3")
-            .build());
-        tempQuestion.setLevel(level3);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level3.getQuestions().add(tempQuestion);
-    
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 2")
-            .correctAnswer("Answer 4")
-            .build());
-        tempQuestion.setLevel(level3);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level3.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 3")
-            .correctAnswer("Answer 3")
-            .build());
-        tempQuestion.setLevel(level3);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level3.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 4")
-            .correctAnswer("Answer 2")
-            .build());
-        tempQuestion.setLevel(level3);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level3.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 5")
-            .correctAnswer("Answer 1")
-            .build());
-        tempQuestion.setLevel(level3);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level3.getQuestions().add(tempQuestion);
-
+        addQuestion(level3, "Which collection does not allow duplicate elements?", "HashSet",
+                "ArrayList", "LinkedList", "ArrayDeque", "HashSet");
+        addQuestion(level3, "Which of these is a checked exception?", "IOException",
+                "NullPointerException", "ArithmeticException", "IOException", "IllegalArgumentException");
+        addQuestion(level3, "What is the main benefit of generics?", "Type safety checked at compile time",
+                "Faster execution at runtime", "Type safety checked at compile time",
+                "Smaller class files", "Automatic memory management");
+        addQuestion(level3, "Which Stream operation transforms each element into another value?", "map",
+                "filter", "collect", "reduce", "map");
+        addQuestion(level3, "Which functional interface takes one argument and returns a boolean?", "Predicate",
+                "Supplier", "Consumer", "Function", "Predicate");
 
         //Question ของเวล 4
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 1")
-            .correctAnswer("Answer 4")
-            .build());
-        tempQuestion.setLevel(level4);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level4.getQuestions().add(tempQuestion);
-    
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 2")
-            .correctAnswer("Answer 4")
-            .build());
-        tempQuestion.setLevel(level4);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level4.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 3")
-            .correctAnswer("Answer 3")
-            .build());
-        tempQuestion.setLevel(level4);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level4.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 4")
-            .correctAnswer("Answer 2")
-            .build());
-        tempQuestion.setLevel(level4);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level4.getQuestions().add(tempQuestion);
-        
-        tempQuestion = questionRepository.save(Question.builder()
-            .question("Question 5")
-            .correctAnswer("Answer 1")
-            .build());
-        tempQuestion.setLevel(level4);
-        tempQuestion.getChoices().add("Answer 1");
-        tempQuestion.getChoices().add("Answer 2");
-        tempQuestion.getChoices().add("Answer 3");
-        tempQuestion.getChoices().add("Answer 4");
-        level4.getQuestions().add(tempQuestion);
+        addQuestion(level4, "Which Spring annotation marks a class as a REST controller?", "@RestController",
+                "@Repository", "@Entity", "@Configuration", "@RestController");
+        addQuestion(level4, "What does dependency injection mean in Spring?", "The container supplies the objects a class depends on",
+                "A class creates all of its dependencies itself",
+                "The container supplies the objects a class depends on",
+                "Dependencies are downloaded at runtime",
+                "Every class must be a singleton");
+        addQuestion(level4, "Which HTTP status code fits a newly created resource?", "201",
+                "200", "204", "201", "404");
+        addQuestion(level4, "How does a child Vue component notify its parent?", "By emitting an event",
+                "By emitting an event", "By editing the parent's props", "By calling the router", "By using localStorage");
+        addQuestion(level4, "What is Pinia used for in a Vue application?", "Shared state management",
+                "Form validation", "Shared state management", "Sending HTTP requests", "Styling components");
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         //eLearning ของเวล 1
         elearningContentRepository.save(ElearningContent.builder()
@@ -517,6 +190,44 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
 
         addUsers(List.of(level1, level2, level3, level4));
     }
+
+    // ===== helper ของส่วน Level / Benefit / Service / Question =====
+
+    private Level addLevel(int number, String name, String description, int passScore) {
+        return levelRepository.save(Level.builder()
+                .levelNumber(number)
+                .name(name)
+                .description(description)
+                .passScore(passScore)
+                .build());
+    }
+
+    private void addBenefit(Level level, String title, String description) {
+        benefitRepository.save(Benefit.builder()
+                .title(title)
+                .description(description)
+                .level(level)
+                .build());
+    }
+
+    private void addService(Level level, String name, String description) {
+        serviceItemRepository.save(ServiceItem.builder()
+                .name(name)
+                .description(description)
+                .level(level)
+                .build());
+    }
+
+    private void addQuestion(Level level, String question, String correctAnswer, String... choices) {
+        questionRepository.save(Question.builder()
+                .question(question)
+                .correctAnswer(correctAnswer)
+                .choices(new ArrayList<>(List.of(choices)))
+                .level(level)
+                .build());
+    }
+
+    // ===== ส่วนของ user (ของเพื่อน ไม่ได้แก้) =====
 
     private void addUsers(List<Level> levels) {
         userRepository.save(User.builder()
