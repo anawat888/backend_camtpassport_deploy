@@ -5,6 +5,7 @@ import se331.camtpassport.repository.*;
 import org.springframework.stereotype.Component;
 import org.springframework.context.ApplicationListener;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import jakarta.transaction.Transactional;
 import se331.camtpassport.entity.Level;
 import se331.camtpassport.entity.Benefit;
@@ -33,6 +34,7 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
     final UserRepository userRepository;
     final ExamAttemptRepository examAttemptRepository;
     final ElearningContentRepository elearningContentRepository;
+    final PasswordEncoder passwordEncoder;
 
     static final List<String> PROVINCES = List.of("Chiang Mai", "Bangkok", "Phuket", "Khon Kaen", "Songkhla", "Nakhon Ratchasima");
     static final List<String> FIRST_NAMES = List.of("Somchai", "Suda", "Anan", "Malee", "Kittisak", "Pranee", "Nattapong", "Waraporn", "Thanakorn", "Siriporn");
@@ -232,7 +234,7 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
     private void addUsers(List<Level> levels) {
         userRepository.save(User.builder()
                 .username("admin")
-                .password("admin1234")
+                .password(passwordEncoder.encode("admin1234"))
                 .name("Admin")
                 .surname("System")
                 .email("admin@example.com")
@@ -242,7 +244,7 @@ public class InitApp implements ApplicationListener<ApplicationReadyEvent>{
                 .roles(List.of(Role.ROLE_ADMIN))
                 .build());
 
-        String password = "user1234";
+        String password = passwordEncoder.encode("user1234");
         addUser("user1", "Somchai", "Jaidee", "Chiang Mai", 0, true, password, levels);
         addUser("user2", "Suda", "Srisuk", "Bangkok", 2, true, password, levels);
         for (int i = 3; i <= 32; i++) {
